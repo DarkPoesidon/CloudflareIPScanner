@@ -8,7 +8,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Ptechgithub/CloudflareScanner/utils"
+	"github.com/DarkPoesidon/CloudflareIPScanner/utils"
 )
 
 const (

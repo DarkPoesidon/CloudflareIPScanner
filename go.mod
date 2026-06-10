@@ -1,4 +1,4 @@
-module github.com/Ptechgithub/CloudflareScanner
+module github.com/DarkPoesidon/CloudflareIPScanner
 
 go 1.22.1
 

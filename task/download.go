@@ -10,13 +10,13 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/Ptechgithub/CloudflareScanner/utils"
+	"github.com/DarkPoesidon/CloudflareIPScanner/utils"
 	"github.com/VividCortex/ewma"
 )
 
 const (
 	bufferSize                     = 1024
-	defaultURL                     = "https://cf.xiu2.xyz/url"
+	defaultURL                     = "https://speed.cloudflare.com/__down?bytes=52428800"
 	defaultTimeout                 = 10 * time.Second
 	defaultDisableDownload         = false
 	defaultTestNum                 = 10

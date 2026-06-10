@@ -9,8 +9,8 @@ import (
 	"runtime"
 	"time"
 
-	"github.com/Ptechgithub/CloudflareScanner/task"
-	"github.com/Ptechgithub/CloudflareScanner/utils"
+	"github.com/DarkPoesidon/CloudflareIPScanner/task"
+	"github.com/DarkPoesidon/CloudflareIPScanner/utils"
 )
 
 var (
@@ -20,9 +20,9 @@ var (
 func init() {
 	var printVersion bool
 	var help = `
-CloudflareScanner ` + version + `
+Cloudflare IP Scanner ` + version + `
 Test the latency and speed of all IP addresses of Cloudflare CDN, and get the fastest IP (IPv4+IPv6)!
-https://github.com/Ptechgithub/CloudflareScanner
+https://github.com/DarkPoesidon/CloudflareIPScanner
 
 Options:
     -n 200
@@ -117,7 +117,7 @@ Options:
 		fmt.Println("Checking for updates...")
 		checkUpdate()
 		if versionNew != "" {
-			fmt.Printf("*** Found new version [%s]! Please go to [https://github.com/Ptechgithub/CloudflareScanner] to update! ***", versionNew)
+			fmt.Printf("*** Found new version [%s]! Please go to [https://github.com/DarkPoesidon/CloudflareIPScanner] to update! ***", versionNew)
 		} else {
 			fmt.Println("Current version is the latest [" + version + "]!")
 		}
@@ -128,7 +128,7 @@ Options:
 func main() {
 	task.InitRandSeed() // Set random seed
 
-	fmt.Printf("# Ptechgithub/CloudflareScanner %s \n\n", version)
+	fmt.Printf("# DarkPoesidon/CloudflareIPScanner %s \n\n", version)
 
 	// Start latency testing + filter delay/loss
 	pingData := task.NewPing().Run().FilterDelay().FilterLossRate()
@@ -138,7 +138,7 @@ func main() {
 	speedData.Print()          // Print results
 
 	if versionNew != "" {
-		fmt.Printf("\n*** Found New Version [%s]! Please go to [https://github.com/Ptechgithub/CloudflareScanner] to update! ***\n", versionNew)
+		fmt.Printf("\n*** Found New Version [%s]! Please go to [https://github.com/DarkPoesidon/CloudflareIPScanner] to update! ***\n", versionNew)
 	}
 	endPrint()
 }
@@ -157,7 +157,7 @@ func endPrint() {
 func checkUpdate() {
 	timeout := 10 * time.Second
 	client := http.Client{Timeout: timeout}
-	res, err := client.Get("https://api.github.com/repos/Ptechgithub/CloudflareScanner/releases/latest")
+	res, err := client.Get("https://api.github.com/repos/DarkPoesidon/CloudflareIPScanner/releases/latest")
 	if err != nil {
 		return
 	}
